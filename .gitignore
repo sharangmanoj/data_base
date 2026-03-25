@@ -1,0 +1,13 @@
+build/
+*.o
+*.a
+*.out
+*.exe
+*.tmp
+*.log
+*.dSYM/
+vgcore.*
+core
+core.*
+.cache/
+.DS_Store

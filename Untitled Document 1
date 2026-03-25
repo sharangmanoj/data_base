@@ -1,0 +1,146 @@
+Write production-level Embedded C code.
+Handle errors.
+Follow MISRA C guidlines.
+Write safe code.
+Add comments.
+ 
+ 
+Act as a senior embedded Linux engineer with 15+ years of experience in Linux kernel and device driver development.
+
+Write a complete interrupt-driven Linux character device driver in C for Raspberry Pi 4 with the following requirements:
+
+1. Target:
+
+   * Platform: Raspberry Pi 4 (ARM Cortex-A72)
+   * OS: Linux Kernel (5.x or later)
+   * Peripheral: (UART / GPIO / SPI / I2C — default to UART if not specified)
+   * Use kernel APIs (no user-space libraries, no HAL)
+
+2. Driver Requirements:
+
+   * Register character device (dynamic major number)
+   * Create device file (/dev/<name>)
+   * Initialize peripheral (UART/GPIO registers or kernel subsystems)
+   * Configure and register interrupt using request_irq()
+   * Implement ISR (Interrupt Service Routine)
+   * Provide APIs via file_operations:
+
+     * open()
+     * read()
+     * write()
+     * release()
+   * Provide internal driver functions:
+
+     * init()
+     * enable_interrupt()
+     * disable_interrupt()
+   * Use circular buffer (FIFO) for RX/TX
+   * Non-blocking design (interrupt-driven, no polling)
+
+3. Code Quality:
+
+   * Modular structure:
+
+     * driver.h
+     * driver.c
+   * Proper kernel coding style
+   * Use macros instead of magic numbers
+   * Add detailed comments for each critical section
+   * Ensure portability within Linux kernel
+
+4. Advanced Requirements:
+
+   * Handle race conditions using spinlocks
+   * Use volatile where required
+   * Proper synchronization between ISR and read/write
+   * Handle errors:
+
+     * buffer overflow
+     * UART errors (framing, overrun)
+   * Minimize latency inside ISR
+   * Defer heavy work using tasklets/workqueues if needed
+
+5. Output Format:
+
+   * Brief architecture explanation
+   * Then provide:
+     a) driver.h
+     b) driver.c
+     c) user-space test program (C)
+   * Step-by-step ISR flow explanation
+   * Commands to:
+
+     * compile (Makefile)
+     * insert module (insmod)
+     * create device node (mknod)
+     * test (echo / cat)
+
+6. Optional:
+
+   * Add debugging tips using printk
+   * Show how to verify interrupts (dmesg / /proc/interrupts)
+   * Suggest testing with two Raspberry Pi boards via UART
+
+Make sure the code is practical, compiles without errors, and is close to production-ready.
+
+Avoid generic explanations — focus on real Linux driver implementation.
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Act as a senior software engineer with expertise in C testing and validation.
+ 
+Write a test script for a Data Structure program written in C.
+ 
+Requirements:
+ 
+1. Target:
+   - The program is a menu-driven C application (Stack / Queue / Linked List etc.)
+   - It runs in terminal using stdin/stdout
+ 
+2. Test Script Type:
+   - Bash script (.sh) OR C-based test harness (prefer Bash for simplicity)
+ 
+3. Features:
+   - Automate input using echo / heredoc
+   - Test all operations:
+        - Insert
+        - Delete
+        - Display
+        - Edge cases (empty structure, overflow, underflow)
+ 
+4. Validation:
+   - Compare expected output vs actual output
+   - Print:
+        - PASS / FAIL for each test case
+ 
+5. Output:
+   - Provide:
+        a) test.sh script
+        b) Sample expected outputs
+        c) Instructions to run
+ 
+6. Constraints:
+   - Must run on local Linux/Mac terminal
+   - No external libraries
+   - Keep it simple and readable
+ 
+7. Bonus:
+   - Add multiple test cases
+   - Add stress test (multiple inserts/deletes)
+ 
+Make sure the script works with:
+    gcc program.c -o program
+    ./program
+    
+    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    Production-Grade Menu-Driven Data Structures in C with Automated Build, Testing, and Debugging Framework
+ 
+Create a GitHub README (very high-quality)
+Add CLI UX design (menus, input validation, logging)
+Or extend this into a mini product (like student DB / task manager using DS)
+ 
+
+ 
