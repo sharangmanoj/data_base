@@ -33,11 +33,11 @@ set -o pipefail
 # CONFIGURATION
 # ============================================================================
 
-DRIVER_NAME="char_driver"
-DEVICE_PATH="/dev/char_driver"
+DRIVER_NAME="revstr"
+DEVICE_PATH="/dev/revstr"
 MODULE_PATH="./${DRIVER_NAME}.ko"
-TEST_PROGRAM="./user_test"
-LOG_FILE="/tmp/char_driver_test.log"
+TEST_PROGRAM="./revstr_test"
+LOG_FILE="/tmp/revstr_test.log"
 DMESG_START="/tmp/dmesg_start.log"
 DMESG_END="/tmp/dmesg_end.log"
 DMESG_DIFF="/tmp/dmesg_diff.log"
@@ -212,7 +212,7 @@ print_header "BUILD: USER-SPACE TEST PROGRAM"
 
 print_status "Compiling user-space test program..."
 
-if ! gcc -o "$TEST_PROGRAM" user_test.c -Wall -Werror 2>&1 | tee -a "$LOG_FILE"; then
+if ! gcc -o "$TEST_PROGRAM" revstr_test.c -Wall -Werror 2>&1 | tee -a "$LOG_FILE"; then
 	print_error "User-space compilation failed!"
 	print_status "Build output:"
 	tail -20 "$LOG_FILE"
@@ -378,7 +378,7 @@ dmesg -T > "$DMESG_END"
 
 print_status "Driver messages:"
 echo "════════════════════════════════════════════════════════════"
-dmesg -T | grep -i "char_driver" | tail -20 || print_warning "No driver messages found"
+dmesg -T | grep -i "revstr" | tail -20 || print_warning "No driver messages found"
 echo "════════════════════════════════════════════════════════════"
 
 # Check for kernel errors in dmesg
@@ -465,9 +465,9 @@ echo ""
 
 echo "Useful commands for debugging:"
 echo "  View all logs: $LOG_FILE | grep -i error"
-echo "  View driver logs: dmesg | grep -i char_driver"
+echo "  View driver logs: dmesg | grep -i revstr"
 echo "  Reload module: sudo make reload"
-echo "  Check open files: lsof | grep /dev/char_driver"
+echo "  Check open files: lsof | grep /dev/revstr"
 echo ""
 
 # ============================================================================

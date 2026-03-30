@@ -14,7 +14,7 @@
 # ============================================================================
 
 # Module name - derived from .c file
-MODULE_NAME := char_driver
+MODULE_NAME := revstr
 
 # Source file
 SOURCE := driver.c
@@ -68,9 +68,9 @@ CCFLAGS += -O2
 # ============================================================================
 
 # This tells the kernel build system which object files to compile
-# the '$(MODULE_NAME)-objs' variable lists source files for the module
+# the '$(MODULE_NAME)-objs' variable lists object files for the module
 obj-m += $(MODULE_NAME).o
-$(MODULE_NAME)-objs := $(OBJECT:.o=.c)
+$(MODULE_NAME)-objs := $(OBJECT)
 
 # Alternative syntax for single-file modules:
 # obj-m += driver.o
